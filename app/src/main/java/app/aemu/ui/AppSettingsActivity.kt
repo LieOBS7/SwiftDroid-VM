@@ -213,7 +213,7 @@ private fun HyperSettings(onBack: () -> Unit, onRestyle: () -> Unit) {
                 HyperDivider()
                 HyperInfoRow(MiuixIcons.Symbol.Link, green, stringResource(R.string.as_opensource), Links.OPEN_SOURCE_LABEL) { open(Links.OPEN_SOURCE) }
                 HyperDivider()
-                HyperInfoRow(MiuixIcons.Symbol.Share, orange, stringResource(R.string.as_orig), "t.me/istratii_tech1") { open(Links.ORIGINAL) }
+                HyperInfoRow(MiuixIcons.Symbol.Share, orange, stringResource(R.string.as_orig), "Istratii-tech") { open(Links.ORIGINAL) }
                 HyperDivider()
                 HyperInfoRow(MiuixIcons.Symbol.Info, teal, stringResource(R.string.as_github), "github.com/uxazu/aemulator") { open(Links.GITHUB) }
             }
@@ -320,7 +320,7 @@ private fun Md3Settings(onBack: () -> Unit, onRestyle: () -> Unit) {
                 Section(stringResource(R.string.as_links)) {
                     Row_(Icons.Rounded.Person, stringResource(R.string.as_author), "神人忧天") { }
                     Row_(Icons.Rounded.Language, stringResource(R.string.as_opensource), Links.OPEN_SOURCE_LABEL, true) { open(Links.OPEN_SOURCE) }
-                    Row_(Icons.Rounded.History, stringResource(R.string.as_orig), "t.me/istratii_tech1") { open(Links.ORIGINAL) }
+                    Row_(Icons.Rounded.History, stringResource(R.string.as_orig), "Istratii-tech") { open(Links.ORIGINAL) }
                     Row_(Icons.Rounded.Code, stringResource(R.string.as_github), "github.com/uxazu/aemulator") { open(Links.GITHUB) }
                 }
             }

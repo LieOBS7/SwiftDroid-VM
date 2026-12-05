@@ -16,7 +16,7 @@
 
 ## 关于本项目
 
-SwiftDroid VM 是一个 **fork（分支）项目**，基于 [Aemulator](https://github.com/uxazu/aemulator) 修改而来。Aemulator 本身基于 [SENSES emulator](https://github.com/Istratii-tech/SENSES)。感谢原作者 **uxazu** 与 **神人忧天（Istratii-tech）** 的开源工作。
+SwiftDroid VM 是一个 **fork（分支）项目**，由 **神人忧天** 基于 [Aemulator](https://github.com/uxazu/aemulator) 修改而来。Aemulator 由 **uxazu** 开发，其本身基于 [SENSES emulator](https://github.com/Istratii-tech/SENSES)。本项目并非原作者作品，感谢上游原作者 **uxazu** 与 **Istratii-tech** 的开源工作。
 
 在此基础上的主要改动：
 
@@ -60,7 +60,7 @@ cd SwiftDroid-VM
 
 ## English
 
-SwiftDroid VM is a **fork** of [Aemulator](https://github.com/uxazu/aemulator), which is itself based on the [SENSES emulator](https://github.com/Istratii-tech/SENSES). Credit goes to the original authors **uxazu** and **Istratii-tech (神人忧天)**.
+SwiftDroid VM is a **fork** created by **神人忧天**, based on [Aemulator](https://github.com/uxazu/aemulator), which is developed by **uxazu** and itself based on the [SENSES emulator](https://github.com/Istratii-tech/SENSES). This project is not a work of the original authors; credit goes to the upstream original authors **uxazu** and **Istratii-tech**.
 
 ### What's changed
 
