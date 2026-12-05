@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SwiftDroid VM adaptive-icon foreground.
+  A vertical rounded rectangle frame containing a lightning bolt.
+  Drawn in the 108x108dp adaptive icon viewport; artwork stays inside the
+  central 66x66dp safe zone so it is never clipped by device masks.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- vertical rounded rectangle frame -->
+    <path
+        android:pathData="M47,29 L61,29 A11,11 0 0 1 72,40 L72,68 A11,11 0 0 1 61,79 L47,79 A11,11 0 0 1 36,68 L36,40 A11,11 0 0 1 47,29 Z"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- lightning bolt inside the frame -->
+    <path
+        android:pathData="M57,40 L45,60 L53,60 L48,72 L66,49 L57,49 L63,40 Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Glacier window background (very light icy blue) -->
+    <color name="bg">#FFF5FCFF</color>
+    <!-- Glacier icon background -->
+    <color name="ic_bg">#FF4FB8D8</color>
+    <!-- Glacier foreground (deep icy teal) -->
+    <color name="ic_fg">#FF00323D</color>
+</resources>
