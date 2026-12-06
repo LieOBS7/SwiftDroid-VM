@@ -217,6 +217,9 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
                 p["ro.vivo.os.build.display.id"]?.takeIf { it.isNotBlank() }
                     ?: ((if (p["ro.vivo.os.name"]?.contains("Funtouch", true) == true) "Funtouch OS " else "OriginOS ") + (p["ro.vivo.os.version"] ?: ""))
             p.containsKey("ro.miui.ui.version.name") || p.containsKey("ro.miui.ui.version.code") || has("system/app/MiuiHome.apk") || has("system/app/MiuiHome") -> "MIUI " + (p["ro.miui.ui.version.name"] ?: "")
+            // early MIUI (1.x/2.3): no ro.miui.* props yet, only Xiaomi brand + Miui* apps
+            (man.contains("xiaomi") || brand.contains("xiaomi")) &&
+                (has("system/app/MiuiHome.apk") || has("system/app/MiuiCamera.apk") || has("system/app/MiuiMusic.apk") || has("system/framework/framework-miui.jar")) -> "MIUI"
             p.containsKey("ro.cm.version") -> "CyanogenMod ${p["ro.cm.version"]?.substringBefore('-')}"
             p.containsKey("ro.lineage.version") -> "LineageOS"
             p["ro.build.display.id"]?.contains("Flyme", true) == true -> "Flyme"

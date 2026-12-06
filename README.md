@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-3D5AFE?style=for-the-badge)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/LieOBS7/SwiftDroid-VM)
-[![Version](https://img.shields.io/badge/version-1.5.1-4FB8D8?style=for-the-badge)](https://github.com/LieOBS7/SwiftDroid-VM/releases)
+[![Version](https://img.shields.io/badge/version-1.5.2-4FB8D8?style=for-the-badge)](https://github.com/LieOBS7/SwiftDroid-VM/releases)
 
 **🇨🇳 简体中文** · [🇬🇧 English](#english)
 
@@ -27,6 +27,7 @@ SwiftDroid VM 是一个 **fork（分支）项目**，由 **神人忧天** 基于
 - **稳定性修复**：针对高版本 Android 的 zygote `exit -1 / 134 / 0 / 137` 竞态与内存问题做了专门处理，支持 arm64 与 arm32 镜像。
 - **精简设置页**：移除捐献、检查更新、网站、Telegram 频道等入口。
 - **固件库**：主页加号进入，支持「在线下载」（内置 miuier 官方 MIUI ROM 机型列表，选择机型即可下载卡刷包并自动导入）与「自己导入」两种添加方式。
+- **v1.5.2 启动修复**：修复部分 MIUI 2.x/4.x 固件（如 MI-ONE 2.3.5）因 bootclasspath 的 `classes.dex` 被 DEFLATE 压缩导致 dexopt 失败、`zygote exit 0/1` 无法进入系统的问题；启动时自动将压缩的 dex 重建为未压缩且 4 字节对齐。
 
 ## 支持的镜像
 
@@ -72,6 +73,7 @@ SwiftDroid VM is a **fork** created by **神人忧天**, based on [Aemulator](ht
 - **Stability fixes**: targeted fixes for zygote `exit -1 / 134 / 0 / 137` races and memory issues on higher Android versions; supports both arm64 and arm32 images.
 - **Streamlined settings**: removed donate, update-check, website and Telegram entries.
 - **Firmware library**: accessible from the home "+" button; supports "online download" (built-in miuier MIUI ROM device list, download a recovery ROM and auto-import it) and "local import".
+- **v1.5.2 boot fix**: fixes `zygote exit 0/1` on some MIUI 2.x/4.x firmware (e.g. MI-ONE 2.3.5) where dexopt failed because bootclasspath `classes.dex` was DEFLATE-compressed; compressed dex is automatically rebuilt uncompressed and 4-byte aligned at boot.
 
 ### Supported images
 

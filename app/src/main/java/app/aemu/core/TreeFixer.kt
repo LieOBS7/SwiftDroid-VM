@@ -133,6 +133,7 @@ class TreeFixer(
         caCerts()
         audioPolicy()
         qtaguid()
+        unpackBootDex()
         trimZygotePreload()
         if (engine == Engine.N64 && kernel.webView64) for (dir in listOf("product/app", "system/app", "system/product/app", "system_ext/app"))
             File(root, dir).listFiles().orEmpty().filter { it.isDirectory && it.name.contains("webview", true) }
@@ -144,6 +145,77 @@ class TreeFixer(
         keyLayout()
         for (n in LOGS) File(root, "dev/log/$n").let { if (!it.isFile) { it.parentFile?.mkdirs(); it.createNewFile() } }
         makeFb()
+    }
+
+    /**
+     * SwiftDroid VM — fix for "zygote exit code 0" on deodexed 2.x/4.x firmwares.
+     *
+     * Third-party deodex tools often re-pack each framework jar with its classes.dex
+     * DEFLATE-compressed. Dalvik's bootclasspath dexopt maps classes.dex straight out of
+     * the jar (ZipFileRO can only do that for an uncompressed, 4-byte-aligned entry); a
+     * compressed dex makes every dexopt child fail with "Unable to extract+optimize DEX",
+     * "status=0x000b", the core classes then throw NoClassDefFoundError, the VM aborts
+     * at 0xdeadd00d and zygote returns 0 — even though nothing was killed (hence code 0,
+     * not 137/134). Stock AOSP jars keep classes.dex STORED and aligned (zipalign -p).
+     *
+     * Here we re-pack any bootclasspath jar whose classes.dex is compressed: STORED,
+     * aligned to 4 bytes via a 0xd935 extra field (the trick zipalign uses), preserving
+     * every other entry verbatim. The original jar is parked once so the change is
+     * reversible; a STORED dex is left untouched, so this is idempotent across boots.
+     */
+    private fun unpackBootDex() {
+        if (img.runtime != "dalvik" || img.api > 19) return   // ART (5.0+) uses oat, not jar dexopt
+        val fw = File(root, "system/framework")
+        val jars = fw.listFiles()?.filter { it.isFile && it.name.endsWith(".jar") } ?: return
+        var fixed = 0
+        for (jar in jars) {
+            runCatching {
+                val zf = java.util.zip.ZipFile(jar)
+                val dex = zf.getEntry("classes.dex")
+                if (dex == null || dex.method == java.util.zip.ZipEntry.STORED) { zf.close(); return@runCatching }
+                // read every entry while the zip is open (name -> bytes); skip directories
+                val entries = LinkedHashMap<String, ByteArray>()
+                val it = zf.entries()
+                while (it.hasMoreElements()) {
+                    val e = it.nextElement()
+                    if (e.isDirectory) continue
+                    entries[e.name] = zf.getInputStream(e).use { s -> s.readBytes() }
+                }
+                zf.close()
+                val dexBytes = entries["classes.dex"] ?: return@runCatching
+                // classes.dex must be the FIRST entry, STORED and 4-byte aligned.
+                // local header = 30 + name(11) + extra(7) = 48 -> 4-aligned; 0xd935 is
+                // zipalign's alignment extra id (2-byte id + 2-byte size 3 + 3 pad bytes).
+                val extra = byteArrayOf(0x35.toByte(), 0xd9.toByte(), 3, 0, 0, 0, 0)
+                val out = java.io.ByteArrayOutputStream()
+                java.util.zip.ZipOutputStream(out).use { zo ->
+                    fun put(name: String, bytes: ByteArray, stored: Boolean) {
+                        val e = java.util.zip.ZipEntry(name)
+                        if (stored) {
+                            e.method = java.util.zip.ZipEntry.STORED
+                            e.size = bytes.size.toLong()
+                            e.compressedSize = bytes.size.toLong()
+                            e.crc = java.util.zip.CRC32().apply { update(bytes) }.value
+                            e.extra = extra
+                        }
+                        zo.putNextEntry(e)
+                        zo.write(bytes)
+                        zo.closeEntry()
+                    }
+                    put("classes.dex", dexBytes, true)
+                    for ((name, bytes) in entries) if (name != "classes.dex") put(name, bytes, false)
+                }
+                // park the original once, then replace atomically
+                val parked = File(root, "system/.aemu-parked/${jar.name}.compressed")
+                parked.parentFile?.mkdirs()
+                if (!parked.isFile) jar.copyTo(parked, overwrite = false)
+                val tmp = File(jar.absolutePath + ".aemu-dex")
+                tmp.writeBytes(out.toByteArray())
+                jar.delete()
+                if (tmp.renameTo(jar)) fixed++
+            }.onFailure { log("dex: ${jar.name}: ${it.message}") }
+        }
+        if (fixed > 0) log("dex: $fixed jar(s) repacked with uncompressed aligned classes.dex (zygote code-0 fix)")
     }
 
     /**
