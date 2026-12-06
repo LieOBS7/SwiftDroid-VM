@@ -48,8 +48,8 @@ android {
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
-        versionCode = 12
-        versionName = "1.5.0"
+        versionCode = 13
+        versionName = "1.5.1"
         ndk { abiFilters += listOf("arm64-v8a") }
         // SwiftDroid VM: Simplified-Chinese only — strip all other locales from app AND library resources
         resourceConfigurations += listOf("zh-rCN", "zh")

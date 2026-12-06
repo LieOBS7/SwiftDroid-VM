@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-3D5AFE?style=for-the-badge)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/LieOBS7/SwiftDroid-VM)
-[![Version](https://img.shields.io/badge/version-1.5.0-4FB8D8?style=for-the-badge)](https://github.com/LieOBS7/SwiftDroid-VM/releases)
+[![Version](https://img.shields.io/badge/version-1.5.1-4FB8D8?style=for-the-badge)](https://github.com/LieOBS7/SwiftDroid-VM/releases)
 
 **🇨🇳 简体中文** · [🇬🇧 English](#english)
 
@@ -26,6 +26,7 @@ SwiftDroid VM 是一个 **fork（分支）项目**，由 **神人忧天** 基于
 - **仅中文界面**：系统语言非中文时显示「不受支持」提示。
 - **稳定性修复**：针对高版本 Android 的 zygote `exit -1 / 134 / 0 / 137` 竞态与内存问题做了专门处理，支持 arm64 与 arm32 镜像。
 - **精简设置页**：移除捐献、检查更新、网站、Telegram 频道等入口。
+- **固件库**：主页加号进入，支持「在线下载」（内置 miuier 官方 MIUI ROM 机型列表，选择机型即可下载卡刷包并自动导入）与「自己导入」两种添加方式。
 
 ## 支持的镜像
 
@@ -70,6 +71,7 @@ SwiftDroid VM is a **fork** created by **神人忧天**, based on [Aemulator](ht
 - **Chinese-only UI**: shows an "unsupported" screen when the system language is not Chinese.
 - **Stability fixes**: targeted fixes for zygote `exit -1 / 134 / 0 / 137` races and memory issues on higher Android versions; supports both arm64 and arm32 images.
 - **Streamlined settings**: removed donate, update-check, website and Telegram entries.
+- **Firmware library**: accessible from the home "+" button; supports "online download" (built-in miuier MIUI ROM device list, download a recovery ROM and auto-import it) and "local import".
 
 ### Supported images
 

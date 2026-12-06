@@ -199,6 +199,17 @@
     <string name="update_open_github">在 GitHub 上查看</string>
     <string name="lib_title">固件库</string>
     <string name="lib_empty">还没有固件：导入一个固件文件来创建第一台机器。</string>
+    <!-- 固件库全屏界面：在线下载 + 自己导入 -->
+    <string name="fwlib_online">在线下载</string>
+    <string name="fwlib_local">自己导入</string>
+    <string name="fwlib_rom_count">共 %1$d 个卡刷包</string>
+    <string name="fwlib_download_title">下载此 ROM？</string>
+    <string name="fwlib_download_hint">下载完成后将自动导入为虚拟机镜像。卡刷包约 100–300 MB，请保持网络畅通。</string>
+    <string name="fwlib_download">下载并导入</string>
+    <string name="fwlib_download_fail">下载失败：%1$s</string>
+    <string name="fwlib_import_fail">导入失败：%1$s</string>
+    <string name="fwlib_local_hint">支持 CWM/TWRP 卡刷 ZIP、Odin .tar.md5、Google 出厂镜像、system.img 等格式。</string>
+    <string name="fwlib_source">ROM 来源：MIUI 官方 ROM 仓库 (roms.miuier.com)</string>
     <string name="new_machine">新机器</string>
     <string name="reset_data">重置数据</string>
     <string name="reset_title">重置“%1$s”？</string>

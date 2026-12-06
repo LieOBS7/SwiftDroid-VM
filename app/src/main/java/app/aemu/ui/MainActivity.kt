@@ -211,7 +211,6 @@ fun Library(model: LibraryModel) {
     var renameFor by remember { mutableStateOf<GuestImage?>(null) }
     var help by remember { mutableStateOf(false) }
     var addMenu by remember { mutableStateOf(false) }
-    var library by remember { mutableStateOf(false) }
     var containerFrom by remember { mutableStateOf<GuestImage?>(null) }
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
@@ -228,7 +227,8 @@ fun Library(model: LibraryModel) {
         },
         floatingActionButton = {
             HomeFab(expanded = addMenu, onToggle = { addMenu = it },
-                onImport = { pick.launch(arrayOf("*/*")) }, onLibrary = { library = true })
+                onImport = { pick.launch(arrayOf("*/*")) },
+                onLibrary = { ctx.startActivity(Intent(ctx, FirmwareLibraryActivity::class.java)) })
         },
     ) { pad ->
         val full: androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope.() -> androidx.compose.foundation.lazy.grid.GridItemSpan =
@@ -303,10 +303,6 @@ AlertDialog(
         )
     }
     if (help) HelpDialog(onDismiss = { help = false })
-    if (library) LibrarySheet(images.filter { it.baseId.isEmpty() }, onDismiss = { library = false },
-        onImportFile = { library = false; pick.launch(arrayOf("*/*")) },
-        onImportFolder = { f -> library = false; model.import(android.net.Uri.fromFile(f)) },
-        onNewMachine = { library = false; containerFrom = it })
     containerFrom?.let { src -> ContainerDialog(src, images, onDismiss = { containerFrom = null },
         onCreate = { from, name, copy, settings -> containerFrom = null; model.clone(from, name, copy, settings) }) }
 
